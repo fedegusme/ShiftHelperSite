@@ -1,35 +1,65 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="it">
 
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>ShiftHelper - Shift planning for stores and retail teams</title>
+    <title>ShiftHelper - Pianificazione turni per negozi e team retail</title>
     <meta name="description"
-        content="ShiftHelper is a 100% offline mobile app for stores and retail teams: weekly shift planning, absences, statistics, exports and encrypted backups.">
+        content="ShiftHelper è l'app 100% offline per negozi e team retail: autopianificazione in 1 tocco, gestione ferie, chiavi apertura/chiusura, statistiche e backup cifrati.">
 
-    <!-- Preconnect for fonts -->
+    <!-- Favicon -->
+    <link rel="icon" type="image/png" href="assets/logo.png">
+
+    <!-- Fonts -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 
     <!-- Stylesheet -->
-    <link rel="stylesheet" href="style.css?v=6">
+    <link rel="stylesheet" href="style.css?v=9">
 </head>
 
 <body>
+    <!-- Glow Background Blobs -->
     <div class="glow-blob top-left"></div>
     <div class="glow-blob top-right"></div>
-    <header class="header reveal-immediate">
+    <div class="glow-blob mid-left"></div>
+    <div class="glow-blob bottom-right"></div>
+
+    <!-- Header Navigation -->
+    <header class="header">
         <div class="container header-container">
-            <div class="brand">
+            <a href="#" class="brand">
                 <img src="assets/logo.png" alt="ShiftHelper Logo" class="brand-logo">
                 <span class="brand-text">ShiftHelper</span>
-            </div>
+            </a>
+
+            <ul class="nav-links">
+                <li><a href="#autoscheduler" class="nav-link" data-i18n="nav_autoscheduler">Autopianificazione</a></li>
+                <li><a href="#tablet" class="nav-link" data-i18n="nav_tablet">Tablet &amp; iPad</a></li>
+                <li><a href="#modes" class="nav-link" data-i18n="nav_modes">Manager &amp; Staff</a></li>
+                <li><a href="#features" class="nav-link" data-i18n="nav_features">Funzionalità</a></li>
+                <li><a href="#faq" class="nav-link" data-i18n="nav_faq">FAQ</a></li>
+                <li><a href="privacy.html" class="nav-link" data-i18n="nav_privacy">Privacy</a></li>
+            </ul>
+
             <nav class="header-nav">
-                <button id="langToggle" class="btn btn-secondary lang-btn">🇮🇹 IT</button>
-                <a href="mailto:shift.helper.support@gmail.com" class="btn btn-glass" data-i18n="contact_nav">Contact
-                    Me</a>
+                <!-- 10-Language Dropdown Switcher -->
+                <div class="lang-selector-wrapper">
+                    <button id="langToggleBtn" class="lang-btn" aria-haspopup="true" aria-expanded="false" title="Switch Language">
+                        <span class="lang-current-flag">🇮🇹</span>
+                        <span class="lang-current-name">Italiano</span>
+                        <svg class="lang-chevron" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path>
+                        </svg>
+                    </button>
+                    <div id="langDropdown" class="lang-dropdown" role="menu">
+                        <!-- Populated dynamically by i18n.js with 10 languages -->
+                    </div>
+                </div>
+
+                <a href="mailto:shift.helper.support@gmail.com" class="btn btn-glass" data-i18n="nav_contact">Contattami</a>
             </nav>
         </div>
     </header>
@@ -37,227 +67,585 @@
     <main>
         <!-- Hero Section -->
         <section class="hero container reveal">
-            <div class="badge" data-i18n="hero_badge">Official Launch</div>
-            <h1 class="hero-title" data-i18n="hero_title">Shift scheduling, <br> <span class="text-gradient">built for
-                    your store.</span></h1>
+            <div class="badge">
+                <span class="badge-pulse"></span>
+                <span data-i18n="hero_badge">Pianificazione Intelligente • 100% Offline</span>
+            </div>
+
+            <h1 class="hero-title" data-i18n="hero_title">
+                Pianificazione turni, <br>
+                <span class="text-gradient">costruita per il tuo store.</span>
+            </h1>
+
             <p class="hero-subtitle" data-i18n="hero_subtitle">
-                ShiftHelper brings weekly planning, absences, statistics, exports and encrypted backups into one
-                privacy-first mobile app for stores and retail teams.
+                ShiftHelper riunisce autopianificazione in 1 tocco, gestione chiavi, ferie, statistiche di fatturato ed export protetti in un'app 100% offline pensata per negozi e retail.
             </p>
+
             <div class="hero-actions">
-                <a href="https://play.google.com/store/apps/details?id=com.shiftscheduler.shifthelper" target="_blank"
-                    class="btn btn-store google-play">
-                    <svg width="28" height="28" viewBox="0 0 24 24" fill="currentColor">
-                        <path
-                            d="M4.33 1.933a1.95 1.95 0 00-.83 1.63v16.892c0 .64.29 1.23.83 1.63l10.87-10.07L4.33 1.933z"
-                            fill="#00e676" />
-                        <path d="M16.92 14.516l-1.72-1.61 3.5-3.23 2.11 1.22c1.23.71 1.23 1.87 0 2.58l-3.89 1.04z"
-                            fill="#ff3d00" />
+                <a href="https://play.google.com/store/apps/details?id=com.shiftscheduler.shifthelper" target="_blank" class="btn btn-store google-play">
+                    <svg width="26" height="26" viewBox="0 0 24 24" fill="currentColor">
+                        <path d="M4.33 1.933a1.95 1.95 0 00-.83 1.63v16.892c0 .64.29 1.23.83 1.63l10.87-10.07L4.33 1.933z" fill="#00e676" />
+                        <path d="M16.92 14.516l-1.72-1.61 3.5-3.23 2.11 1.22c1.23.71 1.23 1.87 0 2.58l-3.89 1.04z" fill="#ff3d00" />
                         <path d="M5.16 22.083c.48.28 1.07.28 1.55 0l10.21-5.91-4.04-3.75-7.72 9.66z" fill="#ffc107" />
-                        <path d="M5.16 1.917C4.68 1.637 4.09 1.637 3.61 1.917L12.88 11.5l4.04-3.75-11.76-5.833z"
-                            fill="#2196f3" />
+                        <path d="M5.16 1.917C4.68 1.637 4.09 1.637 3.61 1.917L12.88 11.5l4.04-3.75-11.76-5.833z" fill="#2196f3" />
                     </svg>
                     <div class="store-text">
-                        <span class="store-sub" data-i18n="store_sub">Available on</span>
+                        <span class="store-sub" data-i18n="store_sub">Disponibile su</span>
                         <span class="store-main">Google Play</span>
                     </div>
                 </a>
+
                 <a href="https://apps.apple.com/it/app/shift-helper/id6759839515" target="_blank" class="btn btn-store ios-store">
-                    <svg width="28" height="28" viewBox="0 0 24 24" fill="currentColor">
-                        <path
-                            d="M16.36 10.3c-.04-2.88 2.37-4.28 2.48-4.35-1.34-1.95-3.41-2.2-4.14-2.22-1.75-.18-3.41 1.03-4.31 1.03-.9 0-2.25-1.02-3.7-1.01-1.89.02-3.63 1.1-4.6 2.78-1.97 3.42-.51 8.48 1.41 11.26.94 1.36 2.05 2.89 3.52 2.84 1.42-.05 1.96-.92 3.68-.92 1.71 0 2.21.92 3.7.89 1.52-.02 2.48-1.4 3.39-2.73 1.05-1.54 1.49-3.03 1.51-3.11-.03-.01-2.9-1.11-2.94-4.46zm-2.8-8.23c.78-.94 1.3-2.25 1.16-3.56-1.13.05-2.51.76-3.32 1.7-.65.73-1.27 2.08-1.1 3.36 1.26.1 2.49-.6 3.26-1.5z" />
+                    <svg width="26" height="26" viewBox="0 0 24 24" fill="currentColor">
+                        <path d="M16.36 10.3c-.04-2.88 2.37-4.28 2.48-4.35-1.34-1.95-3.41-2.2-4.14-2.22-1.75-.18-3.41 1.03-4.31 1.03-.9 0-2.25-1.02-3.7-1.01-1.89.02-3.63 1.1-4.6 2.78-1.97 3.42-.51 8.48 1.41 11.26.94 1.36 2.05 2.89 3.52 2.84 1.42-.05 1.96-.92 3.68-.92 1.71 0 2.21.92 3.7.89 1.52-.02 2.48-1.4 3.39-2.73 1.05-1.54 1.49-3.03 1.51-3.11-.03-.01-2.9-1.11-2.94-4.46zm-2.8-8.23c.78-.94 1.3-2.25 1.16-3.56-1.13.05-2.51.76-3.32 1.7-.65.73-1.27 2.08-1.1 3.36 1.26.1 2.49-.6 3.26-1.5z" />
                     </svg>
                     <div class="store-text">
-                        <span class="store-sub" data-i18n="store_sub">Available on</span>
-                        <span class="store-main">iOS</span>
+                        <span class="store-sub" data-i18n="store_sub">Disponibile su</span>
+                        <span class="store-main">App Store</span>
                     </div>
                 </a>
             </div>
 
+            <div class="hero-rating-note">
+                <span class="hero-rating-stars">★★★★★</span>
+                <span data-i18n="rating_text">100% Offline • Nessun Cloud • Privacy Totale</span>
+            </div>
+
+            <!-- Hero Interactive Timeline Demo (Pure CSS, No Screenshots) -->
             <div class="hero-image-wrapper">
                 <div class="glass-mockup">
-                    <img src="assets/logo.png" alt="App Icon" class="mockup-icon">
-                    <div class="mockup-ui mockup-timeline">
+                    <div class="mockup-top-bar">
+                        <div class="mockup-store-info">
+                            <img src="assets/logo.png" alt="ShiftHelper" class="mockup-icon">
+                            <div>
+                                <div class="mockup-store-name">ShiftHelper Store #1</div>
+                                <div class="mockup-store-sub">Orario: 08:00 - 21:00 • 15 min slots</div>
+                            </div>
+                        </div>
+
+                        <!-- Day Switcher Tabs -->
+                        <div class="hero-day-tabs">
+                            <button class="hero-day-tab active" data-day="mon" data-i18n="tab_mon">Lunedì</button>
+                            <button class="hero-day-tab" data-day="tue" data-i18n="tab_tue">Martedì</button>
+                            <button class="hero-day-tab" data-day="sat" data-i18n="tab_sat">Sabato (Picco)</button>
+                        </div>
+                    </div>
+
+                    <div class="mockup-timeline">
                         <div class="timeline-header">
-                            <div class="timeline-time">08:00</div>
-                            <div class="timeline-time">12:00</div>
-                            <div class="timeline-time">16:00</div>
-                            <div class="timeline-time">20:00</div>
+                            <span>08:00</span>
+                            <span>11:00</span>
+                            <span>14:00</span>
+                            <span>17:00</span>
+                            <span>20:00</span>
+                            <span>21:00</span>
                         </div>
+
+                        <!-- Marco (Manager) -->
                         <div class="timeline-row">
-                            <div class="mockup-avatar avatar-1">M</div>
-                            <div class="timeline-track">
-                                <div class="timeline-block block-blue shift-m">
-                                    <span class="time-text">08:00</span><span class="desktop-dash">-</span><span
-                                        class="time-text">14:00</span>
-                                </div>
-                                <div class="timeline-block block-gray shift-m-bg"></div>
-                            </div>
-                        </div>
-                        <div class="timeline-row">
-                            <div class="mockup-avatar avatar-2">L</div>
-                            <div class="timeline-track">
-                                <div class="timeline-block block-green shift-l">
-                                    <span class="time-text">14:00</span><span class="desktop-dash">-</span><span
-                                        class="time-text">21:00</span>
+                            <div class="timeline-staff">
+                                <div class="mockup-avatar avatar-1">M</div>
+                                <div class="timeline-staff-meta">
+                                    <span class="staff-name">Marco</span>
+                                    <span class="staff-role-badge" data-i18n="shift_role_manager">Store Mgr • 🔑</span>
                                 </div>
                             </div>
-                        </div>
-                        <div class="timeline-row">
-                            <div class="mockup-avatar avatar-3">S</div>
                             <div class="timeline-track">
-                                <div class="timeline-block block-purple shift-s">
-                                    <span class="time-text">09:30</span><span class="desktop-dash">-</span><span
-                                        class="time-text">18:00</span>
+                                <div id="shiftBarMarco" class="timeline-block block-blue" style="left: 0%; width: 52%;">
+                                    <span>08:00 - 15:00</span>
+                                    <span class="block-tag" data-i18n="shift_task_closing">Apertura &amp; Cassa 🔑</span>
                                 </div>
                             </div>
                         </div>
-                        <div class="timeline-row border-none">
-                            <div class="mockup-avatar" style="background:#475569;">G</div>
+
+                        <!-- Laura (Cashier) -->
+                        <div class="timeline-row">
+                            <div class="timeline-staff">
+                                <div class="mockup-avatar avatar-2">L</div>
+                                <div class="timeline-staff-meta">
+                                    <span class="staff-name">Laura</span>
+                                    <span class="staff-role-badge" data-i18n="shift_role_cashier">Addetto Cassa</span>
+                                </div>
+                            </div>
                             <div class="timeline-track">
-                                <div class="timeline-block block-red shift-g" data-i18n="timeline_absent">Absent (Sick)
+                                <div id="shiftBarLaura" class="timeline-block block-green" style="left: 27%; width: 55%;">
+                                    <span>11:30 - 19:30</span>
+                                    <span class="block-tag" data-i18n="shift_task_cassa">Gestione Cassa</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Simone (Sales) -->
+                        <div class="timeline-row">
+                            <div class="timeline-staff">
+                                <div class="mockup-avatar avatar-3">S</div>
+                                <div class="timeline-staff-meta">
+                                    <span class="staff-name">Simone</span>
+                                    <span class="staff-role-badge" data-i18n="shift_role_sales">Vendita &amp; Assistenza</span>
+                                </div>
+                            </div>
+                            <div class="timeline-track">
+                                <div id="shiftBarSimone" class="timeline-block block-purple" style="left: 46%; width: 54%;">
+                                    <span>14:00 - 21:00</span>
+                                    <span class="block-tag" data-i18n="shift_task_closing">Chiusura &amp; Cassa 🔑</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Giulia (Stock / Absent) -->
+                        <div class="timeline-row">
+                            <div class="timeline-staff">
+                                <div class="mockup-avatar avatar-4">G</div>
+                                <div class="timeline-staff-meta">
+                                    <span class="staff-name">Giulia</span>
+                                    <span class="staff-role-badge" data-i18n="shift_role_stock">Magazzino</span>
+                                </div>
+                            </div>
+                            <div class="timeline-track">
+                                <div id="shiftBarGiulia" class="timeline-block block-red" style="left: 0%; width: 100%;">
+                                    <span data-i18n="shift_absent_sick">Assente (Malattia)</span>
                                 </div>
                             </div>
                         </div>
                     </div>
-                </div>
-                <!-- Decorative elements -->
-                <div class="floating-badge badge-1">
-                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor">
-                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
-                            d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"></path>
-                    </svg>
-                    <span data-i18n="badge_shifts">Shifts Covered</span>
-                </div>
-                <div class="floating-badge badge-2">
-                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor">
-                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
-                            d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"></path>
-                    </svg>
-                    <span data-i18n="badge_uncovered">0 Uncovered Hours</span>
+
+                    <!-- Live Badges -->
+                    <div class="floating-badges-row">
+                        <div class="floating-badge badge-green">
+                            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M5 13l4 4L19 7" />
+                            </svg>
+                            <span data-i18n="demo_badge_covered">100% Turni Coperti</span>
+                        </div>
+                        <div class="floating-badge badge-amber">
+                            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 7a2 2 0 012 2m4 0a6 6 0 01-7.743 5.743L11 17H9v2H7v2H4a1 1 0 01-1-1v-2.586a1 1 0 01.293-.707l5.964-5.964A6 6 0 1121 9z" />
+                            </svg>
+                            <span data-i18n="demo_badge_keys">🔑 Chiavi Apertura &amp; Chiusura OK</span>
+                        </div>
+                        <div class="floating-badge badge-blue">
+                            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z" />
+                            </svg>
+                            <span data-i18n="demo_badge_rest">⏱️ Stacco 11h Confermato</span>
+                        </div>
+                    </div>
                 </div>
             </div>
         </section>
 
-        <!-- Trust / Benefits -->
-        <section class="trust pb-large reveal">
-            <div class="container">
-                <p class="trust-title" data-i18n="trust_title">Built for real store operations</p>
-                <div class="trust-grid">
-                    <div class="trust-stat">
-                        <span class="stat-icon b-blue">
-                            <svg width="28" height="28" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
-                                    d="M13 10V3L4 14h7v7l9-11h-7z"></path>
+        <!-- Trust / 4 Pillars Grid -->
+        <section class="trust container reveal pb-large">
+            <p class="trust-title" data-i18n="trust_title">Costruito per l'operatività reale del punto vendita</p>
+            <div class="trust-grid">
+                <div class="trust-card">
+                    <span class="stat-icon b-blue">
+                        <svg width="26" height="26" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z" />
+                        </svg>
+                    </span>
+                    <h3 class="trust-card-title" data-i18n="trust_stat1">100% Offline</h3>
+                    <p class="trust-card-desc" data-i18n="trust_stat1_desc">Funziona senza connessione, anche in magazzino o nei centri commerciali interrati. Nessun tempo di attesa o blocco di rete.</p>
+                </div>
+
+                <div class="trust-card">
+                    <span class="stat-icon b-green">
+                        <svg width="26" height="26" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z" />
+                        </svg>
+                    </span>
+                    <h3 class="trust-card-title" data-i18n="trust_stat2">Backup Cifrati AES-256</h3>
+                    <p class="trust-card-desc" data-i18n="trust_stat2_desc">Tutti i dati e i turni risiedono solo sul tuo dispositivo. Esporta copie protette con crittografia forte e ripristina all'istante.</p>
+                </div>
+
+                <div class="trust-card">
+                    <span class="stat-icon b-purple">
+                        <svg width="26" height="26" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z" />
+                        </svg>
+                    </span>
+                    <h3 class="trust-card-title" data-i18n="trust_stat3">Nessun Account Richiesto</h3>
+                    <p class="trust-card-desc" data-i18n="trust_stat3_desc">Niente login, password o email da inserire. Apri l'app e gestisci il tuo team in pochi secondi senza cedere dati aziendali.</p>
+                </div>
+
+                <div class="trust-card">
+                    <span class="stat-icon b-cyan">
+                        <svg width="26" height="26" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z" />
+                        </svg>
+                    </span>
+                    <h3 class="trust-card-title" data-i18n="trust_stat4">Regole &amp; Conformità</h3>
+                    <p class="trust-card-desc" data-i18n="trust_stat4_desc">Monitoraggio automatico del riposo minimo di 11h tra turni, pause obbligatorie e rispetto dei contratti orari.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- 1-Tap Auto-Scheduler Feature Section -->
+        <section id="autoscheduler" class="auto-section container reveal pb-large">
+            <div class="section-header">
+                <span class="section-badge" data-i18n="auto_badge">Pianificazione Automatica</span>
+                <h2 class="section-title" data-i18n="auto_title">
+                    Autopianificazione in 1 tocco: <br>
+                    <span class="text-gradient">la settimana pronta in pochi istanti</span>
+                </h2>
+                <p class="section-subtitle" data-i18n="auto_subtitle">
+                    Dimentica le ore spese ad incastrare disponibilità, orari e riposi su fogli volanti. L'algoritmo intelligente di ShiftHelper genera una bozza ottimizzata nel totale rispetto delle regole operative del tuo negozio.
+                </p>
+            </div>
+
+            <div class="auto-grid">
+                <!-- 4 Operational Rules List -->
+                <div class="auto-rules-list">
+                    <div class="auto-rule-card">
+                        <div class="auto-rule-icon b-blue">
+                            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2" />
                             </svg>
-                        </span>
-                        <span class="stat-label" data-i18n="trust_stat1">100% Offline</span>
+                        </div>
+                        <div class="auto-rule-content">
+                            <h4 data-i18n="auto_rule1_title">Rispetto Contrattuale Rigoroso</h4>
+                            <p data-i18n="auto_rule1_desc">Bilancia le ore di contratto (anche con frazioni tipo 7:30) evitando straordinari ingiustificati e saturando equamente i monte ore.</p>
+                        </div>
                     </div>
-                    <div class="trust-stat">
-                        <span class="stat-icon b-green">
-                            <svg width="28" height="28" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
-                                    d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z">
-                                </path>
+
+                    <div class="auto-rule-card">
+                        <div class="auto-rule-icon b-cyan">
+                            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z" />
                             </svg>
-                        </span>
-                        <span class="stat-label" data-i18n="trust_stat2">Encrypted Backups</span>
+                        </div>
+                        <div class="auto-rule-content">
+                            <h4 data-i18n="auto_rule2_title">Riposo Obbligatorio di 11h &amp; Pause</h4>
+                            <p data-i18n="auto_rule2_desc">Garantisce il distacco legale tra il turno di chiusura serale e l'apertura della mattina successiva a tutela del team.</p>
+                        </div>
                     </div>
-                    <div class="trust-stat">
-                        <span class="stat-icon b-purple">
-                            <svg width="28" height="28" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
-                                    d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15">
-                                </path>
+
+                    <div class="auto-rule-card">
+                        <div class="auto-rule-icon b-amber">
+                            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 7a2 2 0 012 2m4 0a6 6 0 01-7.743 5.743L11 17H9v2H7v2H4a1 1 0 01-1-1v-2.586a1 1 0 01.293-.707l5.964-5.964A6 6 0 1121 9z" />
                             </svg>
-                        </span>
-                        <span class="stat-label" data-i18n="trust_stat3">No Account Required</span>
+                        </div>
+                        <div class="auto-rule-content">
+                            <h4 data-i18n="auto_rule3_title">Assegnazione Chiavi Apertura &amp; Chiusura</h4>
+                            <p data-i18n="auto_rule3_desc">Verifica che sia sempre presente almeno un collaboratore autorizzato per aprire la saracinesca e chiudere la cassa.</p>
+                        </div>
+                    </div>
+
+                    <div class="auto-rule-card">
+                        <div class="auto-rule-icon b-green">
+                            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z" />
+                            </svg>
+                        </div>
+                        <div class="auto-rule-content">
+                            <h4 data-i18n="auto_rule4_title">Gestione Ferie, Malattie &amp; Riposi</h4>
+                            <p data-i18n="auto_rule4_desc">Tiene conto di permessi, malattie e giorni di riposo concordati, redistribuendo i compiti in modo equo e trasparente.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- How Auto-Scheduling Works (Static, No Simulator) -->
+                <div class="auto-sim-card">
+                    <div class="sim-header">
+                        <div class="sim-title-group">
+                            <span class="sim-title" data-i18n="auto_sim_title">Come Funziona l'Autopianificazione</span>
+                            <span class="sim-badge">100% Offline</span>
+                        </div>
+                    </div>
+
+                    <p class="sim-status-text" data-i18n="auto_sim_ready">Genera la settimana completa in pochi secondi, senza incastrare ogni turno a mano.</p>
+
+                    <div class="sim-checklist">
+                        <div class="sim-check-item passed">
+                            <div class="sim-check-icon">✓</div>
+                            <span data-i18n="auto_sim_check1">1. Configuri dipendenti, orari, contratti e ruoli chiave una sola volta</span>
+                        </div>
+                        <div class="sim-check-item passed">
+                            <div class="sim-check-icon">✓</div>
+                            <span data-i18n="auto_sim_check2">2. Con un tocco, l'algoritmo genera la bozza settimanale ottimizzata</span>
+                        </div>
+                        <div class="sim-check-item passed">
+                            <div class="sim-check-icon">✓</div>
+                            <span data-i18n="auto_sim_check3">3. Rivedi i turni, aggiusta i dettagli e pubblica il PDF</span>
+                        </div>
+                        <div class="sim-check-item passed">
+                            <div class="sim-check-icon">✓</div>
+                            <span data-i18n="auto_sim_check4">✓ Rispetta tutti i vincoli: riposi, chiavi, contratti e assenze</span>
+                        </div>
+                    </div>
+
+                    <div class="sim-privacy-note" data-i18n="auto_sim_privacy_note">
+                        🔒 Calcolo 100% offline, direttamente sul dispositivo. Zero dati inviati al cloud.
                     </div>
                 </div>
             </div>
         </section>
 
-        <!-- Features Bento Box -->
+        <!-- Tablet & iPad Dedicated Section (Pure Explanation, No Fake Screens) -->
+        <section id="tablet" class="tablet-section container reveal pb-large">
+            <div class="section-header">
+                <span class="section-badge" data-i18n="tablet_badge">Esperienza Schermi Ampi</span>
+                <h2 class="section-title" data-i18n="tablet_title">Progettato per la scrivania dello Store Manager</h2>
+                <p class="section-subtitle" data-i18n="tablet_subtitle">
+                    Nessun adattamento forzato: su iPad e tablet Android, ShiftHelper attiva un'interfaccia orizzontale a griglia panoramica pensata per monitorare l'intera settimana senza scorrere continuamente.
+                </p>
+            </div>
+
+            <div class="tablet-cards-grid">
+                <!-- Card 1: Layout Orizzontale a Griglia -->
+                <div class="tablet-card">
+                    <div class="tablet-card-icon">
+                        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 10h16M4 14h16M4 18h16" />
+                        </svg>
+                    </div>
+                    <div class="tablet-card-text">
+                        <h4 data-i18n="tablet_feat1_title">Layout Orizzontale a Griglia</h4>
+                        <p data-i18n="tablet_feat1_desc">Vedi tutta la settimana e tutti i collaboratori contemporaneamente senza dover scorrere continuamente.</p>
+                    </div>
+                </div>
+
+                <!-- Card 2: Pinch & Zoom a Slot di 15 Minuti -->
+                <div class="tablet-card">
+                    <div class="tablet-card-icon">
+                        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0zM10 7v3m0 0v3m0-3h3m-3 0H7" />
+                        </svg>
+                    </div>
+                    <div class="tablet-card-text">
+                        <h4 data-i18n="tablet_feat2_title">Pinch &amp; Zoom a Slot di 15 Minuti</h4>
+                        <p data-i18n="tablet_feat2_desc">Pizzica per zoomare sui dettagli dei singoli quarti d'ora o allontana per una panoramica completa.</p>
+                    </div>
+                </div>
+
+                <!-- Card 3: Catena di Custodia Chiavi -->
+                <div class="tablet-card">
+                    <div class="tablet-card-icon">
+                        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 7a2 2 0 012 2m4 0a6 6 0 01-7.743 5.743L11 17H9v2H7v2H4a1 1 0 01-1-1v-2.586a1 1 0 01.293-.707l5.964-5.964A6 6 0 1121 9z" />
+                        </svg>
+                    </div>
+                    <div class="tablet-card-text">
+                        <h4 data-i18n="tablet_feat4_title">Catena di Custodia Chiavi</h4>
+                        <p data-i18n="tablet_feat4_desc">Gestione automatica e credibile della continuità notturna: chi chiude la sera serra il negozio, custodisce la chiave e riapre il mattino dopo, rispettando sempre le ore di riposo minime.</p>
+                    </div>
+                </div>
+
+                <!-- Card 4: Pronto per il Banco Cassa o l'Ufficio -->
+                <div class="tablet-card">
+                    <div class="tablet-card-icon">
+                        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9.75 17L9 20l-1 1h8l-1-1-.75-3M3 13h18M5 17h14a2 2 0 002-2V5a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z" />
+                        </svg>
+                    </div>
+                    <div class="tablet-card-text">
+                        <h4 data-i18n="tablet_feat3_title">Pronto per il Banco Cassa o l'Ufficio</h4>
+                        <p data-i18n="tablet_feat3_desc">Tieni il tablet acceso durante le ore di apertura per consultare al volo la copertura e le pause del personale.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Two App Modes: Store Manager vs Staff -->
+        <section id="modes" class="modes-section container reveal pb-large">
+            <div class="section-header">
+                <span class="section-badge" data-i18n="modes_badge">Due Modalità, Unica App</span>
+                <h2 class="section-title" data-i18n="modes_title">
+                    Perfetto per chi organizza, <br>
+                    <span class="text-gradient">semplice per chi lavora</span>
+                </h2>
+                <p class="section-subtitle" data-i18n="modes_subtitle">
+                    Nessun abbonamento forzato o account obbligatorio per i tuoi collaboratori. Scegli all'avvio la modalità ideale per te.
+                </p>
+            </div>
+
+            <div class="modes-grid">
+                <!-- Manager Card -->
+                <div class="mode-card manager-card">
+                    <div class="mode-header">
+                        <h3 class="mode-title" data-i18n="mode_mgr_title">Modalità Store Manager</h3>
+                        <span class="mode-tag" data-i18n="mode_mgr_tag">Per chi gestisce il punto vendita</span>
+                    </div>
+                    <p class="mode-desc" data-i18n="mode_mgr_desc">Tutto l'arsenale per pianificare, monitorare e proteggere la tua operatività.</p>
+
+                    <ul class="mode-feature-list">
+                        <li class="mode-feature-item">
+                            <svg class="mode-check-svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M5 13l4 4L19 7" />
+                            </svg>
+                            <span data-i18n="mode_mgr_f1">Creazione e modifica turni a slot di 15 minuti</span>
+                        </li>
+                        <li class="mode-feature-item">
+                            <svg class="mode-check-svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M5 13l4 4L19 7" />
+                            </svg>
+                            <span data-i18n="mode_mgr_f2">Autopianificazione intelligente 1-Tap con report vincoli</span>
+                        </li>
+                        <li class="mode-feature-item">
+                            <svg class="mode-check-svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M5 13l4 4L19 7" />
+                            </svg>
+                            <span data-i18n="mode_mgr_f3">Gestione contratti, assenze, festività e ruoli chiavi</span>
+                        </li>
+                        <li class="mode-feature-item">
+                            <svg class="mode-check-svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M5 13l4 4L19 7" />
+                            </svg>
+                            <span data-i18n="mode_mgr_f4">Inserimento fatturato e controllo costo del lavoro</span>
+                        </li>
+                        <li class="mode-feature-item">
+                            <svg class="mode-check-svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M5 13l4 4L19 7" />
+                            </svg>
+                            <span data-i18n="mode_mgr_f5">Esportazione PDF stampabile, fogli CSV e backup cifrati</span>
+                        </li>
+                    </ul>
+                </div>
+
+                <!-- Employee Card -->
+                <div class="mode-card employee-card">
+                    <div class="mode-header">
+                        <h3 class="mode-title" data-i18n="mode_emp_title">Modalità Dipendente (Staff)</h3>
+                        <span class="mode-tag" data-i18n="mode_emp_tag">100% Gratuita • Zero Account</span>
+                    </div>
+                    <p class="mode-desc" data-i18n="mode_emp_desc">I tuoi collaboratori consultano i turni sul proprio telefono in totale semplicità e rispetto della privacy.</p>
+
+                    <ul class="mode-feature-list">
+                        <li class="mode-feature-item">
+                            <svg class="mode-check-svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M5 13l4 4L19 7" />
+                            </svg>
+                            <span data-i18n="mode_emp_f1">Importazione istantanea del file turni condiviso dal manager</span>
+                        </li>
+                        <li class="mode-feature-item">
+                            <svg class="mode-check-svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M5 13l4 4L19 7" />
+                            </svg>
+                            <span data-i18n="mode_emp_f2">Visualizzazione chiara dei propri orari e compiti del giorno</span>
+                        </li>
+                        <li class="mode-feature-item">
+                            <svg class="mode-check-svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M5 13l4 4L19 7" />
+                            </svg>
+                            <span data-i18n="mode_emp_f3">Sincronizzazione con il calendario personale (Apple/Google)</span>
+                        </li>
+                        <li class="mode-feature-item">
+                            <svg class="mode-check-svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M5 13l4 4L19 7" />
+                            </svg>
+                            <span data-i18n="mode_emp_f4">Calcolo automatico ore lavorate e storico personale</span>
+                        </li>
+                        <li class="mode-feature-item">
+                            <svg class="mode-check-svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M5 13l4 4L19 7" />
+                            </svg>
+                            <span data-i18n="mode_emp_f5">Nessuna registrazione, zero profilazione, zero notifiche spam</span>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+
+        <!-- Bento Grid: The Complete Store Operations Suite (8 Cards) -->
         <section id="features" class="features container reveal pb-large">
             <div class="section-header">
-                <h2 class="section-title" data-i18n="features_title">The operations toolkit for every week</h2>
-                <p class="section-subtitle" data-i18n="features_subtitle">From daily planning to exports, reminders
-                    and protected backups, ShiftHelper helps store managers stay in control.</p>
+                <h2 class="section-title" data-i18n="features_title">Tutto ciò che serve per la gestione del negozio</h2>
+                <p class="section-subtitle" data-i18n="features_subtitle">
+                    Dalla costruzione rapida dell'orario all'analisi dei ricavi, ShiftHelper riunisce ogni aspetto in un'unica applicazione snella.
+                </p>
             </div>
 
             <div class="bento-grid">
-                <!-- Bento Item 1 (Large) -->
+                <!-- Bento 1: Planner (Large) -->
                 <div class="bento-card bento-large">
                     <div class="bento-icon-wrapper b-blue">
                         <svg width="24" height="24" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                            <rect width="18" height="18" x="3" y="4" rx="2" ry="2" stroke-width="2"
-                                stroke-linecap="round" stroke-linejoin="round" />
-                            <line x1="16" x2="16" y1="2" y2="6" stroke-width="2" stroke-linecap="round"
-                                stroke-linejoin="round" />
-                            <line x1="8" x2="8" y1="2" y2="6" stroke-width="2" stroke-linecap="round"
-                                stroke-linejoin="round" />
-                            <line x1="3" x2="21" y1="10" y2="10" stroke-width="2" stroke-linecap="round"
-                                stroke-linejoin="round" />
+                            <rect width="18" height="18" x="3" y="4" rx="2" ry="2" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+                            <line x1="16" x2="16" y1="2" y2="6" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+                            <line x1="8" x2="8" y1="2" y2="6" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+                            <line x1="3" x2="21" y1="10" y2="10" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
                         </svg>
                     </div>
-                    <h3 data-i18n="fb_title1">Planner &amp; Opening Hours</h3>
-                    <p data-i18n="fb_desc1">Set opening hours in 15-minute slots, build weekly schedules and reuse
-                        preset weeks to speed up planning.</p>
+                    <h3 data-i18n="fb_title1">Planner a Slot di 15 Minuti</h3>
+                    <p data-i18n="fb_desc1">Definisci orari di apertura personalizzati per ciascun giorno, con precisione al quarto d'ora e anteprima visiva immediata.</p>
                 </div>
 
-                <!-- Bento Item 2 -->
+                <!-- Bento 2: Keyholders -->
+                <div class="bento-card">
+                    <div class="bento-icon-wrapper b-amber">
+                        <svg width="24" height="24" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 7a2 2 0 012 2m4 0a6 6 0 01-7.743 5.743L11 17H9v2H7v2H4a1 1 0 01-1-1v-2.586a1 1 0 01.293-.707l5.964-5.964A6 6 0 1121 9z" />
+                        </svg>
+                    </div>
+                    <h3 data-i18n="fb_title2">Gestione Responsabili Chiavi</h3>
+                    <p data-i18n="fb_desc2">Assegna i permessi di apertura e chiusura. L'app evidenzia all'istante se manca un responsabile qualificato sul turno.</p>
+                </div>
+
+                <!-- Bento 3: Tasks -->
+                <div class="bento-card">
+                    <div class="bento-icon-wrapper b-purple">
+                        <svg width="24" height="24" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2m-6 9l2 2 4-4" />
+                        </svg>
+                    </div>
+                    <h3 data-i18n="fb_title3">Compiti Operativi &amp; Checklist</h3>
+                    <p data-i18n="fb_desc3">Assegna compiti specifici all'interno dei turni: apertura cassa, carico merce, pulizie, inventario e chiusura.</p>
+                </div>
+
+                <!-- Bento 4: Absences -->
                 <div class="bento-card">
                     <div class="bento-icon-wrapper b-red">
                         <svg width="24" height="24" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
-                                d="M12 8v4m0 4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4m0 4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
                         </svg>
                     </div>
-                    <h3 data-i18n="fb_title2">Absences &amp; Festivities</h3>
-                    <p data-i18n="fb_desc2">Manage sickness, holidays, permits, store closures and special opening
-                        hours without losing visibility on coverage.</p>
+                    <h3 data-i18n="fb_title4">Ferie, Malattie &amp; Festività</h3>
+                    <p data-i18n="fb_desc4">Gestisci assenze impreviste, piani ferie e festività nazionali o patronali senza mai perdere di vista la copertura.</p>
                 </div>
 
-                <!-- Bento Item 3 -->
+                <!-- Bento 5: Revenue -->
                 <div class="bento-card">
                     <div class="bento-icon-wrapper b-green">
                         <svg width="24" height="24" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
-                                d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z" />
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8c-1.657 0-3 .895-3 2s1.343 2 3 2 3 .895 3 2-1.343 2-3 2m0-8c1.11 0 2.08.402 2.599 1M12 8V7m0 1v8m0 0v1m0-1c-1.11 0-2.08-.402-2.599-1M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
                         </svg>
                     </div>
-                    <h3 data-i18n="fb_title3">Hours, Stats &amp; Exports</h3>
-                    <p data-i18n="fb_desc3">Track worked hours, review employee and store statistics, and export
-                        reports in PDF or CSV whenever you need to share them.</p>
+                    <h3 data-i18n="fb_title5">Fatturato &amp; Produttività Oraria</h3>
+                    <p data-i18n="fb_desc5">Inserisci gli incassi previsti o effettivi: ottieni statistiche su fatturato per ora lavorata e incidenza del personale.</p>
                 </div>
 
-                <!-- Bento Item 4 (Large) -->
-                <div class="bento-card bento-xlarge">
-                    <div class="bento-content-split">
-                        <div class="bento-split-text">
-                            <div class="bento-icon-wrapper b-purple">
-                                <svg width="24" height="24" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
-                                        d="M13 10V3L4 14h7v7l9-11h-7z" />
-                                </svg>
-                            </div>
-                            <h3 data-i18n="fb_title4">Backup, Multi-Store &amp; Reminders</h3>
-                            <p data-i18n="fb_desc4">Keep data local, protect it with encrypted backups, manage multiple
-                                stores and unlock revenue reminders and advanced tools as your operation grows.</p>
-                        </div>
-                        <div class="bento-split-image glow-border">
-                            <!-- Visual placeholder for UI -->
-                            <div class="mini-calendar">
-                                <div class="mc-day mc-filled" data-i18n="day_m">M</div>
-                                <div class="mc-day mc-filled" data-i18n="day_t">T</div>
-                                <div class="mc-day mc-filled" data-i18n="day_w">W</div>
-                                <div class="mc-day mc-empty" data-i18n="day_t2">T</div>
-                                <div class="mc-day mc-filled" data-i18n="day_f">F</div>
-                                <div class="mc-day mc-filled" data-i18n="day_s">S</div>
-                                <div class="mc-day mc-rest" data-i18n="day_s2">S</div>
-                            </div>
-                        </div>
+                <!-- Bento 6: Presets -->
+                <div class="bento-card">
+                    <div class="bento-icon-wrapper b-cyan">
+                        <svg width="24" height="24" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 7v8a2 2 0 002 2h6M8 7V5a2 2 0 012-2h4.586a1 1 0 01.707.293l4.414 4.414a1 1 0 01.293.707V15a2 2 0 01-2 2h-2M8 7H6a2 2 0 00-2 2v10a2 2 0 002 2h8a2 2 0 002-2v-2" />
+                        </svg>
                     </div>
+                    <h3 data-i18n="fb_title6">Settimane Preset Riutilizzabili</h3>
+                    <p data-i18n="fb_desc6">Salva le tue settimane tipo (Standard, Saldi, Festività) e applicale con un clic per risparmiare tempo prezioso.</p>
+                </div>
+
+                <!-- Bento 7: Exports (Large) -->
+                <div class="bento-card bento-large">
+                    <div class="bento-icon-wrapper b-green">
+                        <svg width="24" height="24" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 10v6m0 0l-3-3m3 3l3-3m2 8H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" />
+                        </svg>
+                    </div>
+                    <h3 data-i18n="fb_title7">Esportazioni PDF, CSV &amp; ICS</h3>
+                    <p data-i18n="fb_desc7">Stampa la griglia grafica a colori da affiggere in bacheca, esporta il CSV per il consulente o sincronizza il calendario.</p>
+                </div>
+
+                <!-- Bento 8: Multi-Store & Weather -->
+                <div class="bento-card">
+                    <div class="bento-icon-wrapper b-blue">
+                        <svg width="24" height="24" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 21V5a2 2 0 00-2-2H7a2 2 0 00-2 2v16m14 0h2m-2 0h-5m-9 0H3m2 0h5M9 7h1m-1 4h1m4-4h1m-1 4h1m-5 10v-5a1 1 0 011-1h2a1 1 0 011 1v5m-4 0h4" />
+                        </svg>
+                    </div>
+                    <h3 data-i18n="fb_title8">Multi-Negozio &amp; Suggerimenti Meteo</h3>
+                    <p data-i18n="fb_desc8">Gestisci più punti vendita separatamente e ricevi suggerimenti intelligenti basati su previsioni meteo e scadenze.</p>
                 </div>
             </div>
         </section>
@@ -265,75 +653,209 @@
         <!-- Process Section -->
         <section class="process container reveal pb-large">
             <div class="section-header">
-                <h2 class="section-title" data-i18n="process_title">From setup to weekly control</h2>
+                <h2 class="section-title" data-i18n="process_title">Dalla configurazione al controllo settimanale</h2>
             </div>
+
             <div class="process-grid">
                 <div class="process-step">
                     <div class="step-number">01</div>
                     <div class="step-content">
-                        <h4 data-i18n="step_title1">Set Rules &amp; Availability</h4>
-                        <p data-i18n="step_desc1">Configure opening hours, role groups, contract limits, rest days and
-                            festivities so planning starts from real store rules.</p>
+                        <h4 data-i18n="step_title1">1. Configura Regole &amp; Dipendenti</h4>
+                        <p data-i18n="step_desc1">Imposta orari di apertura, contratti orari, collaboratori con chiavi e festività del tuo punto vendita.</p>
                     </div>
                 </div>
-                <!-- Connector Line -->
-                <div class="process-connector"></div>
 
                 <div class="process-step">
                     <div class="step-number">02</div>
                     <div class="step-content">
-                        <h4 data-i18n="step_title2">Build the Week Fast</h4>
-                        <p data-i18n="step_desc2">Assign, move or clone shifts, manage absences and keep an instant
-                            view of coverage across the whole week.</p>
+                        <h4 data-i18n="step_title2">2. Costruisci o Autopianifica</h4>
+                        <p data-i18n="step_desc2">Usa l'autopianificazione in un tocco oppure trascina i turni manualmente. Verifica vincoli e riposi in tempo reale.</p>
                     </div>
                 </div>
-
-                <div class="process-connector"></div>
 
                 <div class="process-step">
                     <div class="step-number">03</div>
                     <div class="step-content">
-                        <h4 data-i18n="step_title3">Review, Export &amp; Save</h4>
-                        <p data-i18n="step_desc3">Check hours and statistics, export files, schedule reminders and keep
-                            an encrypted backup of your data.</p>
+                        <h4 data-i18n="step_title3">3. Condividi, Esporta &amp; Archivia</h4>
+                        <p data-i18n="step_desc3">Stampa il PDF per il negozio, condividi il file con i collaboratori e salva una copia di backup cifrata.</p>
                     </div>
                 </div>
             </div>
         </section>
 
-        <!-- Smart CTA -->
+        <!-- FAQ Section -->
+        <section id="faq" class="faq-section container reveal pb-large">
+            <div class="section-header">
+                <h2 class="section-title" data-i18n="faq_title">Domande Frequenti</h2>
+                <p class="section-subtitle" data-i18n="faq_subtitle">Tutto quello che c'è da sapere su ShiftHelper prima di iniziare.</p>
+            </div>
+
+            <div class="faq-list">
+                <!-- FAQ 1 -->
+                <div class="faq-item active">
+                    <button class="faq-question" type="button">
+                        <span data-i18n="faq_q1">L'app richiede una connessione internet per funzionare?</span>
+                        <svg class="faq-chevron" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7" />
+                        </svg>
+                    </button>
+                    <div class="faq-answer" data-i18n="faq_a1">
+                        No. ShiftHelper è progettata come app 100% offline. Tutti i calcoli, l'autopianificazione e i dati risiedono localmente sul tuo dispositivo. Funziona ovunque: in scantinati, magazzini o aree prive di copertura di rete.
+                    </div>
+                </div>
+
+                <!-- FAQ 2 -->
+                <div class="faq-item">
+                    <button class="faq-question" type="button">
+                        <span data-i18n="faq_q2">I dipendenti sono obbligati a scaricare l'app o registrarsi?</span>
+                        <svg class="faq-chevron" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7" />
+                        </svg>
+                    </button>
+                    <div class="faq-answer" data-i18n="faq_a2">
+                        Assolutamente no. Puoi semplicemente stampare il prospetto settimanale in PDF o inviarlo su WhatsApp. Se i dipendenti desiderano, possono scaricare l'app in 'Modalità Dipendente' gratuita per importare il calendario sul loro smartphone, senza registrarsi.
+                    </div>
+                </div>
+
+                <!-- FAQ 3 -->
+                <div class="faq-item">
+                    <button class="faq-question" type="button">
+                        <span data-i18n="faq_q3">Come sono protetti i dati del mio negozio e dei lavoratori?</span>
+                        <svg class="faq-chevron" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7" />
+                        </svg>
+                    </button>
+                    <div class="faq-answer" data-i18n="faq_a3">
+                        I tuoi dati non vengono mai inviati a server esterni né tracciati. I backup sono cifrati con standard militare AES-256 e le chiavi crittografiche sono protette dall'archiviazione sicura dell'hardware del tuo smartphone.
+                    </div>
+                </div>
+
+                <!-- FAQ 4 -->
+                <div class="faq-item">
+                    <button class="faq-question" type="button">
+                        <span data-i18n="faq_q4">L'app verifica il riposo minimo obbligatorio tra i turni?</span>
+                        <svg class="faq-chevron" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7" />
+                        </svg>
+                    </button>
+                    <div class="faq-answer" data-i18n="faq_a4">
+                        Sì. L'app monitora costantemente lo stacco tra i turni serali e le aperture del giorno dopo, oltre ai massimali contrattuali di ciascun dipendente, avvisando tempestivamente in caso di sovrapposizioni o violazioni.
+                    </div>
+                </div>
+
+                <!-- FAQ 5 -->
+                <div class="faq-item">
+                    <button class="faq-question" type="button">
+                        <span data-i18n="faq_q5">Posso gestire più negozi o filiali con un'unica app?</span>
+                        <svg class="faq-chevron" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7" />
+                        </svg>
+                    </button>
+                    <div class="faq-answer" data-i18n="faq_a5">
+                        Certamente. ShiftHelper supporta il multi-store nativo, permettendo di passare con un tocco da un negozio all'altro mantenendo orari, dipendenti e statistiche separati e ordinati.
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Smart CTA Section -->
         <section class="cta-section container reveal pb-large">
-            <div class="cta-box glass-card">
-                <div class="glow-blob cta-glow"></div>
-                <h2 data-i18n="cta_title">Bring clarity to shift management</h2>
-                <p data-i18n="cta_desc">ShiftHelper is now live.<br>Open the store page, try it with your team, or
-                    contact me if you want help configuring it.</p>
+            <div class="cta-box">
+                <h2 data-i18n="cta_title">Porta ordine e chiarezza nei turni del tuo negozio</h2>
+                <p data-i18n="cta_desc">ShiftHelper è disponibile per Android e iOS. Provalo oggi stesso o contattami per consigli di configurazione per il tuo punto vendita.</p>
                 <div class="cta-actions">
-                    <a href="mailto:shift.helper.support@gmail.com" class="btn btn-primary btn-large cta-btn">
-                        <span data-i18n="cta_btn">Contact the Developer</span>
+                    <a href="https://play.google.com/store/apps/details?id=com.shiftscheduler.shifthelper" target="_blank" class="btn btn-store google-play">
+                        <svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor">
+                            <path d="M4.33 1.933a1.95 1.95 0 00-.83 1.63v16.892c0 .64.29 1.23.83 1.63l10.87-10.07L4.33 1.933z" fill="#00e676" />
+                            <path d="M16.92 14.516l-1.72-1.61 3.5-3.23 2.11 1.22c1.23.71 1.23 1.87 0 2.58l-3.89 1.04z" fill="#ff3d00" />
+                            <path d="M5.16 22.083c.48.28 1.07.28 1.55 0l10.21-5.91-4.04-3.75-7.72 9.66z" fill="#ffc107" />
+                            <path d="M5.16 1.917C4.68 1.637 4.09 1.637 3.61 1.917L12.88 11.5l4.04-3.75-11.76-5.833z" fill="#2196f3" />
+                        </svg>
+                        <div class="store-text">
+                            <span class="store-sub" data-i18n="store_sub">Disponibile su</span>
+                            <span class="store-main">Google Play</span>
+                        </div>
+                    </a>
+
+                    <a href="https://apps.apple.com/it/app/shift-helper/id6759839515" target="_blank" class="btn btn-store ios-store">
+                        <svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor">
+                            <path d="M16.36 10.3c-.04-2.88 2.37-4.28 2.48-4.35-1.34-1.95-3.41-2.2-4.14-2.22-1.75-.18-3.41 1.03-4.31 1.03-.9 0-2.25-1.02-3.7-1.01-1.89.02-3.63 1.1-4.6 2.78-1.97 3.42-.51 8.48 1.41 11.26.94 1.36 2.05 2.89 3.52 2.84 1.42-.05 1.96-.92 3.68-.92 1.71 0 2.21.92 3.7.89 1.52-.02 2.48-1.4 3.39-2.73 1.05-1.54 1.49-3.03 1.51-3.11-.03-.01-2.9-1.11-2.94-4.46zm-2.8-8.23c.78-.94 1.3-2.25 1.16-3.56-1.13.05-2.51.76-3.32 1.7-.65.73-1.27 2.08-1.1 3.36 1.26.1 2.49-.6 3.26-1.5z" />
+                        </svg>
+                        <div class="store-text">
+                            <span class="store-sub" data-i18n="store_sub">Disponibile su</span>
+                            <span class="store-main">App Store</span>
+                        </div>
+                    </a>
+
+                    <a href="mailto:shift.helper.support@gmail.com" class="btn btn-primary btn-large">
+                        <span data-i18n="cta_btn">Contatta lo Sviluppatore</span>
+                    </a>
+
+                    <a id="reviewStoreBtn" href="#" target="_blank" rel="noopener" class="btn btn-review">
+                        <span data-i18n="review_btn">⭐ Lascia una Recensione</span>
                     </a>
                 </div>
             </div>
         </section>
     </main>
 
-    <footer class="footer border-top">
-        <div class="container footer-content">
-            <div class="footer-logo">
-                <img src="assets/logo.png" alt="ShiftHelper Logo" class="footer-icon">
-                <span>ShiftHelper</span>
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-logo">
+                    <img src="assets/logo.png" alt="ShiftHelper" class="footer-icon">
+                    <span>ShiftHelper</span>
+                </div>
+
+                <div class="footer-nav">
+                    <a href="#autoscheduler" data-i18n="nav_autoscheduler">Autopianificazione</a>
+                    <a href="#tablet" data-i18n="nav_tablet">Tablet</a>
+                    <a href="#modes" data-i18n="nav_modes">Manager &amp; Staff</a>
+                    <a href="#features" data-i18n="nav_features">Funzionalità</a>
+                    <a href="#faq" data-i18n="nav_faq">FAQ</a>
+                    <a href="privacy.html" class="footer-link-btn" data-i18n="privacy_link">Informativa sulla Privacy</a>
+                    <a href="mailto:shift.helper.support@gmail.com" data-i18n="nav_contact">Contattami</a>
+                </div>
             </div>
-            <p class="footer-text" data-i18n="footer_text">© 2026 ShiftHelper. Built for retail operations.
-            </p>
+
+            <div class="footer-bottom">
+                <p data-i18n="footer_rights">© 2026 ShiftHelper. Costruito con cura per l'operatività retail.</p>
+                <p>Support: <a href="mailto:shift.helper.support@gmail.com" style="color:#60A5FA;">shift.helper.support@gmail.com</a></p>
+            </div>
         </div>
     </footer>
 
-    <!-- Reveal Animation Script & i18n script -->
-    <script src="i18n.js?v=2"></script>
+    <!-- Privacy Policy Modal -->
+    <div id="privacyModal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+        <div class="modal-window">
+            <div class="modal-header">
+                <h3 id="modalTitle" class="modal-title" data-i18n="privacy_modal_title">Informativa sulla Privacy</h3>
+                <button id="closePrivacyBtn" class="modal-close-btn" type="button" aria-label="Close">&times;</button>
+            </div>
+            <div class="modal-body">
+                <p data-i18n="privacy_modal_p1">
+                    ShiftHelper è costruita con una rigida filosofia privacy-first: non raccogliamo, non archiviamo su cloud e non trasmettiamo alcun dato personale dell'utente o dei suoi dipendenti.
+                </p>
+                <p data-i18n="privacy_modal_p2">
+                    Tutti i dati su turni, orari, presenze, fatturato e impostazioni risiedono esclusivamente sul dispositivo. I backup sono protetti da crittografia forte AES-256. Non sono richiesti account né credenziali di accesso.
+                </p>
+                <p data-i18n="privacy_modal_p3">
+                    Per qualsiasi informazione o supporto: shift.helper.support@gmail.com
+                </p>
+            </div>
+            <div class="modal-footer">
+                <button id="closePrivacyBtn2" class="btn btn-primary" type="button" data-i18n="privacy_modal_close">Chiudi</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Scripts -->
+    <script src="i18n.js?v=5"></script>
     <script>
         document.addEventListener("DOMContentLoaded", () => {
+            // Scroll Reveal Observer
             const reveals = document.querySelectorAll(".reveal");
-
             const revealOnScroll = new IntersectionObserver((entries, observer) => {
                 entries.forEach(entry => {
                     if (entry.isIntersecting) {
@@ -342,33 +864,166 @@
                     }
                 });
             }, {
-                threshold: 0.15,
-                rootMargin: "0px 0px -50px 0px"
+                threshold: 0.1,
+                rootMargin: "0px 0px -40px 0px"
             });
 
             reveals.forEach(reveal => {
                 revealOnScroll.observe(reveal);
             });
 
-            // Immediate reveal for elements already on screen
-            setTimeout(() => {
-                document.querySelectorAll(".reveal-immediate").forEach(el => {
-                    el.classList.add("active");
-                });
-            }, 100);
-
-            // Apply slight parallelax to the blobs on mouse move
+            // Parallax Blobs
             document.addEventListener('mousemove', (e) => {
                 const cx = window.innerWidth / 2;
                 const cy = window.innerHeight / 2;
-                const x = (e.clientX - cx) / 50;
-                const y = (e.clientY - cy) / 50;
+                const x = (e.clientX - cx) / 45;
+                const y = (e.clientY - cy) / 45;
 
                 document.querySelectorAll('.glow-blob').forEach(blob => {
                     blob.style.transform = `translate(${x}px, ${y}px)`;
                 });
             });
+
+            // Hero Interactive Day Switcher
+            const dayTabs = document.querySelectorAll(".hero-day-tab");
+            const shiftMarco = document.getElementById("shiftBarMarco");
+            const shiftLaura = document.getElementById("shiftBarLaura");
+            const shiftSimone = document.getElementById("shiftBarSimone");
+            const shiftGiulia = document.getElementById("shiftBarGiulia");
+
+            const dayConfigurations = {
+                mon: {
+                    marco: { left: "0%", width: "52%", time: "08:00 - 15:00", taskKey: "shift_task_closing", tag: "Apertura & Cassa 🔑" },
+                    laura: { left: "27%", width: "55%", time: "11:30 - 19:30", taskKey: "shift_task_cassa", tag: "Gestione Cassa" },
+                    simone: { left: "46%", width: "54%", time: "14:00 - 21:00", taskKey: "shift_task_closing", tag: "Chiusura & Cassa 🔑" },
+                    giulia: { isAbsent: true, textKey: "shift_absent_sick", defaultText: "Assente (Malattia)" }
+                },
+                tue: {
+                    marco: { left: "46%", width: "54%", time: "14:00 - 21:00", taskKey: "shift_task_closing", tag: "Chiusura & Cassa 🔑" },
+                    laura: { left: "0%", width: "50%", time: "08:00 - 14:30", taskKey: "shift_task_cassa", tag: "Gestione Cassa" },
+                    simone: { left: "15%", width: "55%", time: "10:00 - 18:00", taskKey: "shift_task_inventory", tag: "Scarico & Inventario" },
+                    giulia: { isAbsent: false, left: "20%", width: "50%", time: "10:30 - 17:30", taskKey: "shift_task_cassa", tag: "Supporto Vendite" }
+                },
+                sat: {
+                    marco: { left: "0%", width: "58%", time: "08:00 - 16:00", taskKey: "shift_task_closing", tag: "Apertura & Cassa 🔑" },
+                    laura: { left: "20%", width: "60%", time: "10:30 - 19:00", taskKey: "shift_task_cassa", tag: "Presidio Cassa" },
+                    simone: { left: "42%", width: "58%", time: "13:30 - 21:30", taskKey: "shift_task_closing", tag: "Chiusura & Cassa 🔑" },
+                    giulia: { isAbsent: false, left: "10%", width: "65%", time: "09:00 - 18:00", taskKey: "shift_task_inventory", tag: "Rifornimento Scaffali" }
+                }
+            };
+
+            function applyDay(day) {
+                const conf = dayConfigurations[day] || dayConfigurations.mon;
+                const lang = window.currentLang || (typeof currentLang !== 'undefined' ? currentLang : 'it');
+                const transMap = window.translations || (typeof translations !== 'undefined' ? translations : {});
+                const l10n = transMap[lang] || transMap['it'] || {};
+
+                // Marco
+                shiftMarco.style.left = conf.marco.left;
+                shiftMarco.style.width = conf.marco.width;
+                shiftMarco.innerHTML = `<span>${conf.marco.time}</span><span class="block-tag">${l10n[conf.marco.taskKey] || conf.marco.tag}</span>`;
+
+                // Laura
+                shiftLaura.style.left = conf.laura.left;
+                shiftLaura.style.width = conf.laura.width;
+                shiftLaura.innerHTML = `<span>${conf.laura.time}</span><span class="block-tag">${l10n[conf.laura.taskKey] || conf.laura.tag}</span>`;
+
+                // Simone
+                shiftSimone.style.left = conf.simone.left;
+                shiftSimone.style.width = conf.simone.width;
+                shiftSimone.innerHTML = `<span>${conf.simone.time}</span><span class="block-tag">${l10n[conf.simone.taskKey] || conf.simone.tag}</span>`;
+
+                // Giulia
+                if (conf.giulia.isAbsent) {
+                    shiftGiulia.className = "timeline-block block-red";
+                    shiftGiulia.style.left = "0%";
+                    shiftGiulia.style.width = "100%";
+                    shiftGiulia.innerHTML = `<span>${l10n[conf.giulia.textKey] || conf.giulia.defaultText}</span>`;
+                } else {
+                    shiftGiulia.className = "timeline-block block-blue";
+                    shiftGiulia.style.left = conf.giulia.left;
+                    shiftGiulia.style.width = conf.giulia.width;
+                    shiftGiulia.innerHTML = `<span>${conf.giulia.time}</span><span class="block-tag">${l10n[conf.giulia.taskKey] || conf.giulia.tag}</span>`;
+                }
+            }
+
+            dayTabs.forEach(tab => {
+                tab.addEventListener("click", () => {
+                    dayTabs.forEach(t => t.classList.remove("active"));
+                    tab.classList.add("active");
+                    const day = tab.getAttribute("data-day");
+                    applyDay(day);
+                });
+            });
+
+            window.addEventListener('languageChanged', () => {
+                const activeTab = document.querySelector('.hero-day-tab.active');
+                if (activeTab) applyDay(activeTab.getAttribute('data-day'));
+            });
+
+            // FAQ Accordion
+            const faqItems = document.querySelectorAll(".faq-item");
+            faqItems.forEach(item => {
+                const questionBtn = item.querySelector(".faq-question");
+                if (questionBtn) {
+                    questionBtn.addEventListener("click", () => {
+                        const wasActive = item.classList.contains("active");
+                        faqItems.forEach(i => i.classList.remove("active"));
+                        if (!wasActive) {
+                            item.classList.add("active");
+                        }
+                    });
+                }
+            });
+
+            // Privacy Policy Modal
+            const privacyModal = document.getElementById("privacyModal");
+            const openPrivacyBtn = document.getElementById("openPrivacyBtn");
+            const closePrivacyBtn = document.getElementById("closePrivacyBtn");
+            const closePrivacyBtn2 = document.getElementById("closePrivacyBtn2");
+
+            function openModal() {
+                privacyModal.classList.add("show");
+                document.body.style.overflow = "hidden";
+            }
+
+            function closeModal() {
+                privacyModal.classList.remove("show");
+                document.body.style.overflow = "";
+            }
+
+            if (openPrivacyBtn) openPrivacyBtn.addEventListener("click", openModal);
+            const openPrivacyNavBtn = document.getElementById("openPrivacyNavBtn");
+            if (openPrivacyNavBtn) openPrivacyNavBtn.addEventListener("click", openModal);
+            if (closePrivacyBtn) closePrivacyBtn.addEventListener("click", closeModal);
+            if (closePrivacyBtn2) closePrivacyBtn2.addEventListener("click", closeModal);
+
+            if (privacyModal) {
+                privacyModal.addEventListener("click", (e) => {
+                    if (e.target === privacyModal) closeModal();
+                });
+            }
+
+            document.addEventListener("keydown", (e) => {
+                if (e.key === "Escape" && privacyModal && privacyModal.classList.contains("show")) {
+                    closeModal();
+                }
+            });
         });
+
+        // Review button: detect platform and set correct store URL
+        (function() {
+            const reviewBtn = document.getElementById('reviewStoreBtn');
+            if (!reviewBtn) return;
+            const ua = navigator.userAgent || '';
+            const isIOS = /iPad|iPhone|iPod/.test(ua) && !window.MSStream;
+            const isAndroid = /Android/.test(ua);
+            if (isIOS) {
+                reviewBtn.href = 'https://apps.apple.com/app/id6759839515?action=write-review';
+            } else {
+                reviewBtn.href = 'https://play.google.com/store/apps/details?id=com.shiftscheduler.shifthelper&showAllReviews=true';
+            }
+        })();
     </script>
 </body>
 
