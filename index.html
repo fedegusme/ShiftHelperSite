@@ -17,7 +17,7 @@
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 
     <!-- Stylesheet -->
-    <link rel="stylesheet" href="style.css?v=9">
+    <link rel="stylesheet" href="style.css?v=10">
 </head>
 
 <body>
@@ -35,16 +35,18 @@
                 <span class="brand-text">ShiftHelper</span>
             </a>
 
-            <ul class="nav-links">
+            <ul id="primaryNav" class="nav-links">
                 <li><a href="#autoscheduler" class="nav-link" data-i18n="nav_autoscheduler">Autopianificazione</a></li>
                 <li><a href="#tablet" class="nav-link" data-i18n="nav_tablet">Tablet &amp; iPad</a></li>
                 <li><a href="#modes" class="nav-link" data-i18n="nav_modes">Manager &amp; Staff</a></li>
                 <li><a href="#features" class="nav-link" data-i18n="nav_features">Funzionalità</a></li>
                 <li><a href="#faq" class="nav-link" data-i18n="nav_faq">FAQ</a></li>
                 <li><a href="privacy.html" class="nav-link" data-i18n="nav_privacy">Privacy</a></li>
+                <li class="mobile-contact-link"><a href="mailto:shift.helper.support@gmail.com" class="nav-link" data-i18n="nav_contact">Contattami</a></li>
             </ul>
 
             <nav class="header-nav">
+                <button id="mobileMenuBtn" class="mobile-menu-btn" type="button" aria-controls="primaryNav" aria-expanded="false" data-i18n="nav_menu">Menu</button>
                 <!-- 10-Language Dropdown Switcher -->
                 <div class="lang-selector-wrapper">
                     <button id="langToggleBtn" class="lang-btn" aria-haspopup="true" aria-expanded="false" title="Switch Language">
@@ -124,10 +126,10 @@
                         </div>
 
                         <!-- Day Switcher Tabs -->
-                        <div class="hero-day-tabs">
-                            <button class="hero-day-tab active" data-day="mon" data-i18n="tab_mon">Lunedì</button>
-                            <button class="hero-day-tab" data-day="tue" data-i18n="tab_tue">Martedì</button>
-                            <button class="hero-day-tab" data-day="sat" data-i18n="tab_sat">Sabato (Picco)</button>
+                        <div class="hero-day-tabs" role="group">
+                            <button class="hero-day-tab active" type="button" aria-pressed="true" data-day="mon" data-i18n="tab_mon">Lunedì</button>
+                            <button class="hero-day-tab" type="button" aria-pressed="false" data-day="tue" data-i18n="tab_tue">Martedì</button>
+                            <button class="hero-day-tab" type="button" aria-pressed="false" data-day="sat" data-i18n="tab_sat">Sabato (Picco)</button>
                         </div>
                     </div>
 
@@ -693,7 +695,7 @@
             <div class="faq-list">
                 <!-- FAQ 1 -->
                 <div class="faq-item active">
-                    <button class="faq-question" type="button">
+                    <button class="faq-question" type="button" aria-expanded="true">
                         <span data-i18n="faq_q1">L'app richiede una connessione internet per funzionare?</span>
                         <svg class="faq-chevron" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor">
                             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7" />
@@ -706,7 +708,7 @@
 
                 <!-- FAQ 2 -->
                 <div class="faq-item">
-                    <button class="faq-question" type="button">
+                    <button class="faq-question" type="button" aria-expanded="false">
                         <span data-i18n="faq_q2">I dipendenti sono obbligati a scaricare l'app o registrarsi?</span>
                         <svg class="faq-chevron" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor">
                             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7" />
@@ -719,7 +721,7 @@
 
                 <!-- FAQ 3 -->
                 <div class="faq-item">
-                    <button class="faq-question" type="button">
+                    <button class="faq-question" type="button" aria-expanded="false">
                         <span data-i18n="faq_q3">Come sono protetti i dati del mio negozio e dei lavoratori?</span>
                         <svg class="faq-chevron" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor">
                             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7" />
@@ -732,7 +734,7 @@
 
                 <!-- FAQ 4 -->
                 <div class="faq-item">
-                    <button class="faq-question" type="button">
+                    <button class="faq-question" type="button" aria-expanded="false">
                         <span data-i18n="faq_q4">L'app verifica il riposo minimo obbligatorio tra i turni?</span>
                         <svg class="faq-chevron" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor">
                             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7" />
@@ -745,7 +747,7 @@
 
                 <!-- FAQ 5 -->
                 <div class="faq-item">
-                    <button class="faq-question" type="button">
+                    <button class="faq-question" type="button" aria-expanded="false">
                         <span data-i18n="faq_q5">Posso gestire più negozi o filiali con un'unica app?</span>
                         <svg class="faq-chevron" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor">
                             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7" />
@@ -815,6 +817,7 @@
                     <a href="#features" data-i18n="nav_features">Funzionalità</a>
                     <a href="#faq" data-i18n="nav_faq">FAQ</a>
                     <a href="privacy.html" class="footer-link-btn" data-i18n="privacy_link">Informativa sulla Privacy</a>
+                    <button id="openPrivacyBtn" class="footer-link-btn" type="button" data-i18n="privacy_modal_title">Informativa sulla Privacy</button>
                     <a href="mailto:shift.helper.support@gmail.com" data-i18n="nav_contact">Contattami</a>
                 </div>
             </div>
@@ -833,7 +836,7 @@
                 <h3 id="modalTitle" class="modal-title" data-i18n="privacy_modal_title">Informativa sulla Privacy</h3>
                 <button id="closePrivacyBtn" class="modal-close-btn" type="button" aria-label="Close">&times;</button>
             </div>
-            <div class="modal-body">
+            <div class="modal-body" id="privacyModalBody" tabindex="0">
                 <p data-i18n="privacy_modal_p1">
                     ShiftHelper è costruita con una rigida filosofia privacy-first: non raccogliamo, non archiviamo su cloud e non trasmettiamo alcun dato personale dell'utente o dei suoi dipendenti.
                 </p>
@@ -851,7 +854,7 @@
     </div>
 
     <!-- Scripts -->
-    <script src="i18n.js?v=5"></script>
+    <script src="i18n.js?v=6"></script>
     <script>
         document.addEventListener("DOMContentLoaded", () => {
             // Scroll Reveal Observer
@@ -886,6 +889,11 @@
 
             // Hero Interactive Day Switcher
             const dayTabs = document.querySelectorAll(".hero-day-tab");
+            dayTabs.forEach(tab => {
+                tab.addEventListener("click", () => {
+                    dayTabs.forEach(item => item.setAttribute("aria-pressed", String(item === tab)));
+                });
+            });
             const shiftMarco = document.getElementById("shiftBarMarco");
             const shiftLaura = document.getElementById("shiftBarLaura");
             const shiftSimone = document.getElementById("shiftBarSimone");
@@ -956,6 +964,27 @@
                 });
             });
 
+            // Responsive navigation
+            const mobileMenuBtn = document.getElementById("mobileMenuBtn");
+            const primaryNav = document.getElementById("primaryNav");
+            function closeMobileMenu() {
+                if (!mobileMenuBtn || !primaryNav) return;
+                primaryNav.classList.remove("is-open");
+                mobileMenuBtn.setAttribute("aria-expanded", "false");
+            }
+            if (mobileMenuBtn && primaryNav) {
+                mobileMenuBtn.addEventListener("click", () => {
+                    const isOpen = primaryNav.classList.toggle("is-open");
+                    mobileMenuBtn.setAttribute("aria-expanded", String(isOpen));
+                });
+                primaryNav.addEventListener("click", event => {
+                    if (event.target.closest("a")) closeMobileMenu();
+                });
+                document.addEventListener("click", event => {
+                    if (!event.target.closest(".header-container")) closeMobileMenu();
+                });
+            }
+
             window.addEventListener('languageChanged', () => {
                 const activeTab = document.querySelector('.hero-day-tab.active');
                 if (activeTab) applyDay(activeTab.getAttribute('data-day'));
@@ -968,9 +997,13 @@
                 if (questionBtn) {
                     questionBtn.addEventListener("click", () => {
                         const wasActive = item.classList.contains("active");
-                        faqItems.forEach(i => i.classList.remove("active"));
+                        faqItems.forEach(i => {
+                            i.classList.remove("active");
+                            i.querySelector(".faq-question")?.setAttribute("aria-expanded", "false");
+                        });
                         if (!wasActive) {
                             item.classList.add("active");
+                            questionBtn.setAttribute("aria-expanded", "true");
                         }
                     });
                 }
@@ -981,20 +1014,24 @@
             const openPrivacyBtn = document.getElementById("openPrivacyBtn");
             const closePrivacyBtn = document.getElementById("closePrivacyBtn");
             const closePrivacyBtn2 = document.getElementById("closePrivacyBtn2");
+            let privacyReturnFocus = null;
 
             function openModal() {
+                if (!privacyModal) return;
+                privacyReturnFocus = document.activeElement;
                 privacyModal.classList.add("show");
                 document.body.style.overflow = "hidden";
+                closePrivacyBtn?.focus();
             }
 
             function closeModal() {
+                if (!privacyModal) return;
                 privacyModal.classList.remove("show");
                 document.body.style.overflow = "";
+                privacyReturnFocus?.focus();
             }
 
             if (openPrivacyBtn) openPrivacyBtn.addEventListener("click", openModal);
-            const openPrivacyNavBtn = document.getElementById("openPrivacyNavBtn");
-            if (openPrivacyNavBtn) openPrivacyNavBtn.addEventListener("click", openModal);
             if (closePrivacyBtn) closePrivacyBtn.addEventListener("click", closeModal);
             if (closePrivacyBtn2) closePrivacyBtn2.addEventListener("click", closeModal);
 
@@ -1005,8 +1042,24 @@
             }
 
             document.addEventListener("keydown", (e) => {
+                if (e.key === "Escape" && primaryNav?.classList.contains("is-open")) {
+                    closeMobileMenu();
+                    mobileMenuBtn?.focus();
+                }
                 if (e.key === "Escape" && privacyModal && privacyModal.classList.contains("show")) {
                     closeModal();
+                }
+                if (e.key === "Tab" && privacyModal?.classList.contains("show")) {
+                    const focusable = [...privacyModal.querySelectorAll("button, a[href], [tabindex]:not([tabindex='-1'])")];
+                    const first = focusable[0];
+                    const last = focusable[focusable.length - 1];
+                    if (e.shiftKey && document.activeElement === first) {
+                        e.preventDefault();
+                        last?.focus();
+                    } else if (!e.shiftKey && document.activeElement === last) {
+                        e.preventDefault();
+                        first?.focus();
+                    }
                 }
             });
         });

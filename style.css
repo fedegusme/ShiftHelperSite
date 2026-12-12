@@ -134,6 +134,7 @@ a {
 }
 
 .header-container {
+    position: relative;
     display: flex;
     justify-content: space-between;
     align-items: center;
@@ -186,6 +187,30 @@ a {
     gap: 12px;
     align-items: center;
 }
+
+.mobile-menu-btn {
+    display: none;
+    align-items: center;
+    justify-content: center;
+    min-height: 40px;
+    padding: 8px 12px;
+    border: 1px solid var(--border-subtle);
+    border-radius: var(--radius-sm);
+    background: rgba(255, 255, 255, 0.05);
+    color: var(--text-primary);
+    font: inherit;
+    font-size: 0.88rem;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.mobile-menu-btn:hover,
+.mobile-menu-btn[aria-expanded="true"] {
+    background: rgba(255, 255, 255, 0.1);
+    border-color: var(--border-highlight);
+}
+
+.mobile-contact-link { display: none; }
 
 /* ==========================================================================
    Language Selector Dropdown
@@ -1743,7 +1768,26 @@ a {
     .tablet-showcase-wrapper { grid-template-columns: 1fr; }
     .bento-grid { grid-template-columns: repeat(2, 1fr); }
     .bento-large, .bento-xlarge { grid-column: span 2; }
-    .nav-links { display: none; }
+    .mobile-menu-btn { display: inline-flex; }
+    .nav-links {
+        position: absolute;
+        top: calc(100% + 14px);
+        left: 0;
+        right: 0;
+        display: none;
+        flex-direction: column;
+        align-items: stretch;
+        gap: 2px;
+        padding: 10px;
+        background: rgba(15, 23, 42, 0.98);
+        border: 1px solid var(--border-highlight);
+        border-radius: var(--radius-md);
+        box-shadow: var(--shadow-glass);
+    }
+    .nav-links.is-open { display: flex; }
+    .nav-links .nav-link { display: block; padding: 11px 12px; border-radius: var(--radius-sm); }
+    .nav-links .nav-link:hover { background: rgba(255, 255, 255, 0.07); }
+    .mobile-contact-link { display: list-item; }
 }
 
 @media (max-width: 768px) {
@@ -1775,6 +1819,9 @@ a {
     .hero-title { font-size: 2.1rem; }
     .lang-current-name { display: none; }
     .lang-dropdown { right: -60px; width: 240px; }
+    .header-nav { gap: 7px; }
+    .mobile-menu-btn { padding: 8px 9px; }
+    .header-nav > .btn-glass { padding: 9px 11px !important; font-size: 0.78rem !important; }
 }
 
 /* ==========================================================================
