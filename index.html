@@ -6,7 +6,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>ShiftHelper - Pianificazione turni per negozi e team retail</title>
     <meta name="description"
-        content="ShiftHelper è l'app 100% offline per negozi e team retail: autopianificazione in 1 tocco, gestione ferie, chiavi apertura/chiusura, statistiche e backup cifrati.">
+        content="ShiftHelper pianifica turni offline e conserva i dati sul dispositivo, con statistiche e previsioni meteo opzionali.">
 
     <!-- Favicon -->
     <link rel="icon" type="image/png" href="assets/logo.png">
@@ -17,7 +17,7 @@
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 
     <!-- Stylesheet -->
-    <link rel="stylesheet" href="style.css?v=10">
+    <link rel="stylesheet" href="style.css?v=11">
 </head>
 
 <body>
@@ -40,6 +40,7 @@
                 <li><a href="#tablet" class="nav-link" data-i18n="nav_tablet">Tablet &amp; iPad</a></li>
                 <li><a href="#modes" class="nav-link" data-i18n="nav_modes">Manager &amp; Staff</a></li>
                 <li><a href="#features" class="nav-link" data-i18n="nav_features">Funzionalità</a></li>
+                <li><a href="#recent-updates" class="nav-link" data-i18n="nav_updates">Novità</a></li>
                 <li><a href="#faq" class="nav-link" data-i18n="nav_faq">FAQ</a></li>
                 <li><a href="privacy.html" class="nav-link" data-i18n="nav_privacy">Privacy</a></li>
                 <li class="mobile-contact-link"><a href="mailto:shift.helper.support@gmail.com" class="nav-link" data-i18n="nav_contact">Contattami</a></li>
@@ -71,7 +72,7 @@
         <section class="hero container reveal">
             <div class="badge">
                 <span class="badge-pulse"></span>
-                <span data-i18n="hero_badge">Pianificazione Intelligente • 100% Offline</span>
+                <span data-i18n="hero_badge">Turni offline • Dati sul dispositivo</span>
             </div>
 
             <h1 class="hero-title" data-i18n="hero_title">
@@ -80,7 +81,7 @@
             </h1>
 
             <p class="hero-subtitle" data-i18n="hero_subtitle">
-                ShiftHelper riunisce autopianificazione in 1 tocco, gestione chiavi, ferie, statistiche di fatturato ed export protetti in un'app 100% offline pensata per negozi e retail.
+                ShiftHelper riunisce autopianificazione in 1 tocco, gestione chiavi, ferie e statistiche. Turni e dati del negozio restano sul dispositivo; le previsioni meteo opzionali si aggiornano online.
             </p>
 
             <div class="hero-actions">
@@ -110,7 +111,7 @@
 
             <div class="hero-rating-note">
                 <span class="hero-rating-stars">★★★★★</span>
-                <span data-i18n="rating_text">100% Offline • Nessun Cloud • Privacy Totale</span>
+                <span data-i18n="rating_text">Dati locali • Nessun account • Meteo online opzionale</span>
             </div>
 
             <!-- Hero Interactive Timeline Demo (Pure CSS, No Screenshots) -->
@@ -246,8 +247,8 @@
                             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z" />
                         </svg>
                     </span>
-                    <h3 class="trust-card-title" data-i18n="trust_stat1">100% Offline</h3>
-                    <p class="trust-card-desc" data-i18n="trust_stat1_desc">Funziona senza connessione, anche in magazzino o nei centri commerciali interrati. Nessun tempo di attesa o blocco di rete.</p>
+                    <h3 class="trust-card-title" data-i18n="trust_stat1">Planner offline</h3>
+                    <p class="trust-card-desc" data-i18n="trust_stat1_desc">Crea e consulta turni senza connessione: dati, calcoli e autopianificazione restano sul dispositivo. Per aggiornare le previsioni meteo opzionali serve internet.</p>
                 </div>
 
                 <div class="trust-card">
@@ -352,7 +353,7 @@
                     <div class="sim-header">
                         <div class="sim-title-group">
                             <span class="sim-title" data-i18n="auto_sim_title">Come Funziona l'Autopianificazione</span>
-                            <span class="sim-badge">100% Offline</span>
+                            <span class="sim-badge">Turni offline</span>
                         </div>
                     </div>
 
@@ -378,7 +379,7 @@
                     </div>
 
                     <div class="sim-privacy-note" data-i18n="auto_sim_privacy_note">
-                        🔒 Calcolo 100% offline, direttamente sul dispositivo. Zero dati inviati al cloud.
+                        🔒 L'autopianificazione calcola i turni sul dispositivo. Le richieste meteo opzionali non includono turni o dati del personale.
                     </div>
                 </div>
             </div>
@@ -652,6 +653,58 @@
             </div>
         </section>
 
+        <!-- Recent app updates -->
+        <section id="recent-updates" class="updates container reveal pb-large">
+            <div class="section-header">
+                <span class="section-badge" data-i18n="updates_badge">Aggiornamenti recenti</span>
+                <h2 class="section-title" data-i18n="updates_title">Le nuove funzioni arrivate in ShiftHelper</h2>
+                <p class="section-subtitle" data-i18n="updates_subtitle">Gli aggiornamenti recenti hanno ampliato gli strumenti per leggere vendite e turni, pianificare il team e seguire l'andamento del negozio.</p>
+            </div>
+
+            <div class="bento-grid updates-grid">
+                <article class="bento-card update-card">
+                    <div class="bento-icon-wrapper b-green"><span aria-hidden="true">€</span></div>
+                    <h3 data-i18n="updates_revenue_title">Calendario incassi, ore e resi</h3>
+                    <p data-i18n="updates_revenue_desc">Registra gli incassi giorno per giorno, annota letture durante la giornata e consulta la distribuzione oraria delle vendite. I resi possono essere registrati e considerati nei totali e nelle analisi.</p>
+                </article>
+                <article class="bento-card update-card">
+                    <div class="bento-icon-wrapper b-purple"><span aria-hidden="true">↗</span></div>
+                    <h3 data-i18n="updates_ticket_title">Scontrino medio per addetto</h3>
+                    <p data-i18n="updates_ticket_desc">Confronta gli scontrini medi durante i turni, tenendo conto di fascia oraria, giorno della settimana e colleghi presenti. L'app mostra anche quanto i dati sono affidabili, così i risultati basati su pochi turni restano cauti.</p>
+                </article>
+                <article class="bento-card update-card">
+                    <div class="bento-icon-wrapper b-blue"><span aria-hidden="true">⌁</span></div>
+                    <h3 data-i18n="updates_forecast_title">Statistiche e previsioni più ricche</h3>
+                    <p data-i18n="updates_forecast_desc">Esplora grafici e confronti per settimana, mese, trimestre e anno, inclusi i risultati parziali del periodo in corso. Le stime combinano andamento storico, scontrino medio e previsioni degli straordinari.</p>
+                </article>
+                <article class="bento-card update-card">
+                    <div class="bento-icon-wrapper b-amber"><span aria-hidden="true">☀</span></div>
+                    <h3 data-i18n="updates_days_title">Meteo, festività e giornate speciali</h3>
+                    <p data-i18n="updates_days_desc">Le previsioni distinguono l'effetto del meteo da quello di festività e giornate promozionali. Scegli festività con date calcolate per 19 paesi, aggiungi ricorrenze del negozio e riutilizzale negli anni successivi.</p>
+                </article>
+                <article class="bento-card update-card">
+                    <div class="bento-icon-wrapper b-cyan"><span aria-hidden="true">⇄</span></div>
+                    <h3 data-i18n="updates_transfer_title">Collaboratori in prestito tra negozi</h3>
+                    <p data-i18n="updates_transfer_desc">Collega i negozi gestiti dallo stesso responsabile e pianifica collaboratori temporaneamente assegnati a un'altra sede. La trasferta è indicata nel calendario del dipendente e nei prospetti condivisi via PDF, file o QR, senza conteggiare due volte le ore.</p>
+                </article>
+                <article class="bento-card update-card">
+                    <div class="bento-icon-wrapper b-amber"><span aria-hidden="true">⌂</span></div>
+                    <h3 data-i18n="updates_employee_title">Statistiche e stime stipendio personali</h3>
+                    <p data-i18n="updates_employee_desc">I collaboratori possono filtrare statistiche per periodo e mansione, vedere i giorni di ferie conteggiati e consultare una stima dello stipendio netto mensile. Ore lavorate, straordinari, domeniche, notti e festività sono in evidenza.</p>
+                </article>
+                <article class="bento-card update-card">
+                    <div class="bento-icon-wrapper b-red"><span aria-hidden="true">↶</span></div>
+                    <h3 data-i18n="updates_planner_title">Modifiche ai turni più flessibili</h3>
+                    <p data-i18n="updates_planner_desc">Annulla l'ultima autopianificazione, sposta turni anche attraverso le ore di chiusura mantenendo le loro parti collegate e ricevi avvisi più chiari sui vincoli, con i nomi del collaboratore e del giorno interessati.</p>
+                </article>
+                <article class="bento-card update-card">
+                    <div class="bento-icon-wrapper b-cyan"><span aria-hidden="true">✓</span></div>
+                    <h3 data-i18n="updates_access_title">Avvio guidato e maggiore accessibilità</h3>
+                    <p data-i18n="updates_access_desc">Scegli se provare un negozio demo o configurare il tuo, segui i primi passi e segnala un problema con i log diagnostici. La condivisione include i link agli store. Testi fino al 200%, lettori di schermo e layout sono stati migliorati. L’app è disponibile in 10 lingue.</p>
+                </article>
+            </div>
+        </section>
+
         <!-- Process Section -->
         <section class="process container reveal pb-large">
             <div class="section-header">
@@ -702,7 +755,7 @@
                         </svg>
                     </button>
                     <div class="faq-answer" data-i18n="faq_a1">
-                        No. ShiftHelper è progettata come app 100% offline. Tutti i calcoli, l'autopianificazione e i dati risiedono localmente sul tuo dispositivo. Funziona ovunque: in scantinati, magazzini o aree prive di copertura di rete.
+                        La pianificazione e la gestione dei dati funzionano offline e restano sul dispositivo. Solo le previsioni meteo opzionali richiedono internet e inviano ai fornitori meteo la città o una posizione approssimativa del negozio.
                     </div>
                 </div>
 
@@ -815,6 +868,7 @@
                     <a href="#tablet" data-i18n="nav_tablet">Tablet</a>
                     <a href="#modes" data-i18n="nav_modes">Manager &amp; Staff</a>
                     <a href="#features" data-i18n="nav_features">Funzionalità</a>
+                    <a href="#recent-updates" data-i18n="nav_updates">Novità</a>
                     <a href="#faq" data-i18n="nav_faq">FAQ</a>
                     <a href="privacy.html" class="footer-link-btn" data-i18n="privacy_link">Informativa sulla Privacy</a>
                     <button id="openPrivacyBtn" class="footer-link-btn" type="button" data-i18n="privacy_modal_title">Informativa sulla Privacy</button>
@@ -838,7 +892,7 @@
             </div>
             <div class="modal-body" id="privacyModalBody" tabindex="0">
                 <p data-i18n="privacy_modal_p1">
-                    ShiftHelper è costruita con una rigida filosofia privacy-first: non raccogliamo, non archiviamo su cloud e non trasmettiamo alcun dato personale dell'utente o dei suoi dipendenti.
+                    Turni, dati dei dipendenti e vendite restano sul dispositivo e non vengono inviati a server ShiftHelper. Le previsioni meteo opzionali usano fornitori esterni che ricevono la posizione del negozio, non i dati di turni o personale.
                 </p>
                 <p data-i18n="privacy_modal_p2">
                     Tutti i dati su turni, orari, presenze, fatturato e impostazioni risiedono esclusivamente sul dispositivo. I backup sono protetti da crittografia forte AES-256. Non sono richiesti account né credenziali di accesso.
@@ -854,7 +908,7 @@
     </div>
 
     <!-- Scripts -->
-    <script src="i18n.js?v=6"></script>
+    <script src="i18n.js?v=7"></script>
     <script>
         document.addEventListener("DOMContentLoaded", () => {
             // Scroll Reveal Observer

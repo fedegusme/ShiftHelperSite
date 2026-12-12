@@ -1419,6 +1419,16 @@ a {
     line-height: 1.55;
 }
 
+.update-card .bento-icon-wrapper > span {
+    font-size: 1.65rem;
+    line-height: 1;
+    font-weight: 700;
+}
+
+.updates-grid .update-card h3 {
+    text-wrap: balance;
+}
+
 /* Span classes */
 .bento-large {
     grid-column: span 2;

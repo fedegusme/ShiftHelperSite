@@ -2,14 +2,14 @@
 
 ## Italiano
 
-ShiftHelper è costruita attorno alla privacy. Non raccogliamo, non archiviamo e non trasmettiamo alcun dato personale dell'utente.
+ShiftHelper conserva sul dispositivo i dati di turni, dipendenti, vendite e impostazioni; non li invia ai server ShiftHelper. Le previsioni meteo sono facoltative e usano servizi esterni per la posizione e i dati meteo.
 
-- **Nessun account richiesto** – Puoi usare l'app senza registrarti
-- **Nessun server esterno** – I tuoi dati non lasciano mai il tuo dispositivo
-- **100% offline** – L'app funziona completamente senza connessione internet
+- **Dati del negozio locali** – Turni, personale e vendite restano sul dispositivo
+- **Meteo opzionale** – L'aggiornamento delle previsioni richiede internet e invia ai fornitori la posizione del negozio
+- **Pianificazione offline** – Le funzioni di pianificazione non richiedono internet
 - **Backup cifrati** – Le copie di sicurezza sono protette e restano sul tuo dispositivo
 
-Tutti i dati relativi ai turni, ai dipendenti e alle statistiche rimangono locali sul tuo smartphone. Non raccogliamo nomi, email, posizioni o informazioni personali. La tua privacy è una priorità assoluta.
+L'app non invia ai servizi meteo i dati di turni, personale o vendite. Se configuri una città, il nome viene inviato a Open-Meteo per trovare le coordinate; senza città, ipapi usa l'IP pubblico per stimare la posizione. Le coordinate vengono inviate a Open-Meteo per le previsioni. Consulta le informative di Open-Meteo (https://open-meteo.com/en/terms) e ipapi (https://ipapi.co/privacy/).
 
 Per domande sulla privacy: shift.helper.support@gmail.com
 
@@ -17,13 +17,13 @@ Per domande sulla privacy: shift.helper.support@gmail.com
 
 ## English
 
-ShiftHelper is built around privacy. We do not collect, store, or transmit any personal user data.
+ShiftHelper stores shift, employee, sales, and settings data on your device and does not send them to ShiftHelper servers. Optional weather forecasts use external services for location and weather data.
 
-- **No account required** – Use the app without signing up
-- **No external servers** – Your data never leaves your device
-- **100% offline** – The app works completely without an internet connection
+- **Store data stays local** – Shifts, staff, and sales remain on your device
+- **Optional weather** – Forecast updates need internet and send the store location to providers
+- **Offline scheduling** – Scheduling features do not need an internet connection
 - **Encrypted backups** – Your backups are protected and stay on your device
 
-All shift, employee, and statistics data remain local on your smartphone. We do not collect names, emails, locations, or personal information. Your privacy is our top priority.
+The app does not send shift, staff, or sales data to weather services. If you enter a city, its name is sent to Open-Meteo to find coordinates; without a city, ipapi uses the public IP address to estimate a location. Coordinates are sent to Open-Meteo for forecasts. See the Open-Meteo terms (https://open-meteo.com/en/terms) and ipapi privacy notice (https://ipapi.co/privacy/).
 
 For privacy questions: shift.helper.support@gmail.com

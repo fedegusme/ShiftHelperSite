@@ -5,12 +5,12 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>ShiftHelper – Informativa sulla Privacy</title>
-    <meta name="description" content="ShiftHelper Privacy Policy – 100% offline, zero data collection, AES-256 encrypted backups. Available in 10 languages.">
+    <meta name="description" content="ShiftHelper privacy policy: shift and store data stay on your device. Optional weather forecasts use external weather services.">
     <link rel="icon" type="image/png" href="assets/logo.png">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="style.css?v=10">
+    <link rel="stylesheet" href="style.css?v=11">
     <style>
         /* ── Privacy page specific styles ── */
         .privacy-hero {
@@ -256,8 +256,8 @@
             <div class="privacy-hero reveal">
                 <span class="section-badge" data-i18n="priv_badge">Privacy First</span>
                 <h1 class="text-gradient" data-i18n="priv_title">Informativa sulla Privacy</h1>
-                <p data-i18n="priv_subtitle">ShiftHelper è costruita attorno alla privacy: zero raccolta dati, zero cloud, zero account obbligatori.</p>
-                <span class="privacy-last-updated" data-i18n="priv_updated">Ultimo aggiornamento: ottobre 2026</span>
+                <p data-i18n="priv_subtitle">I dati di turni e negozio restano sul dispositivo. Le previsioni meteo opzionali richiedono una connessione e inviano ai relativi fornitori solo le informazioni di posizione necessarie.</p>
+                <span class="privacy-last-updated" data-i18n="priv_updated">Ultimo aggiornamento: dicembre 2026</span>
             </div>
 
             <div class="privacy-content">
@@ -265,11 +265,11 @@
                 <div class="privacy-summary-grid reveal">
                     <div class="privacy-card">
                         <span class="privacy-card-icon">🔒</span>
-                        <span class="privacy-card-title" data-i18n="priv_sum1">Nessun dato raccolto</span>
+                        <span class="privacy-card-title" data-i18n="priv_sum1">Dati di turni e negozio non condivisi</span>
                     </div>
                     <div class="privacy-card">
                         <span class="privacy-card-icon">📵</span>
-                        <span class="privacy-card-title" data-i18n="priv_sum2">Zero server esterni</span>
+                        <span class="privacy-card-title" data-i18n="priv_sum2">Meteo opzionale via servizi esterni</span>
                     </div>
                     <div class="privacy-card">
                         <span class="privacy-card-icon">📲</span>
@@ -284,7 +284,7 @@
                 <!-- Section 1: Overview -->
                 <div class="privacy-section reveal">
                     <h2><span class="section-dot"></span><span data-i18n="priv_s1_title">Panoramica</span></h2>
-                    <p data-i18n="priv_s1_body">ShiftHelper è progettata con una filosofia privacy-first rigorosa. Non raccogliamo, non archiviamo su server remoti e non trasmettiamo alcun dato personale dell'utente, dei dipendenti o del punto vendita. Tutte le informazioni rimangono esclusivamente sul dispositivo locale.</p>
+                    <p data-i18n="priv_s1_body">Dati su turni, dipendenti, vendite e impostazioni restano sul dispositivo e non vengono inviati a server ShiftHelper. Se attivi le previsioni meteo, la posizione del negozio viene richiesta ai fornitori meteo; non vengono inviati turni, vendite o dati del personale.</p>
                 </div>
 
                 <!-- Section 2: What we don't collect -->
@@ -294,7 +294,7 @@
                         <li data-i18n="priv_s2_i1">Nomi, email, numeri di telefono o altri dati personali identificativi</li>
                         <li data-i18n="priv_s2_i2">Dati sui turni, orari di lavoro o informazioni sui dipendenti</li>
                         <li data-i18n="priv_s2_i3">Statistiche di utilizzo dell'app o dati analitici</li>
-                        <li data-i18n="priv_s2_i4">Localizzazione geografica o indirizzo IP</li>
+                        <li data-i18n="priv_s2_i4">Posizione per il meteo: nome della città oppure posizione approssimativa dall'indirizzo IP se non è indicata una città</li>
                         <li data-i18n="priv_s2_i5">Identificatori pubblicitari o cookie di tracciamento</li>
                         <li data-i18n="priv_s2_i6">Informazioni finanziarie o di fatturato</li>
                     </ul>
@@ -303,9 +303,9 @@
                 <!-- Section 3: Where data lives -->
                 <div class="privacy-section reveal">
                     <h2><span class="section-dot"></span><span data-i18n="priv_s3_title">Dove risiedono i dati</span></h2>
-                    <p data-i18n="priv_s3_body">Tutti i dati inseriti nell'app — turni, dipendenti, orari, statistiche di fatturato e impostazioni — sono archiviati localmente nel database cifrato del tuo dispositivo. L'app funziona completamente offline: non è richiesta alcuna connessione internet per nessuna funzionalità.</p>
+                    <p data-i18n="priv_s3_body">Turni, dipendenti, orari, statistiche di fatturato e impostazioni sono archiviati localmente nel database cifrato del dispositivo. Pianificazione e gestione del negozio funzionano offline. Le previsioni meteo sono opzionali e richiedono internet per aggiornare i dati.</p>
                     <div class="privacy-highlight">
-                        <p data-i18n="priv_s3_highlight">I tuoi dati non lasciano mai il dispositivo. Non esiste un backend ShiftHelper, non esiste un database cloud, non esiste alcun server che riceve le tue informazioni.</p>
+                        <p data-i18n="priv_s3_highlight">I dati di turni, personale e vendite non lasciano il dispositivo. Le richieste meteo inviano la città oppure, se non ne hai impostata una, l'indirizzo IP per ricavare una posizione approssimativa, poi le coordinate al fornitore meteo. Non contengono dati dei turni o del negozio.</p>
                     </div>
                 </div>
 
@@ -324,7 +324,8 @@
                 <!-- Section 6: Third parties -->
                 <div class="privacy-section reveal">
                     <h2><span class="section-dot"></span><span data-i18n="priv_s6_title">Servizi di Terze Parti</span></h2>
-                    <p data-i18n="priv_s6_body">L'app utilizza le piattaforme Google Play e Apple App Store esclusivamente per la distribuzione e, facoltativamente, per la gestione degli abbonamenti in-app. In questi casi si applicano le rispettive privacy policy di Google e Apple. ShiftHelper non integra SDK pubblicitari, analytics di terze parti né social login.</p>
+                    <p data-i18n="priv_s6_body">Google Play e Apple App Store gestiscono la distribuzione e gli eventuali abbonamenti. Le previsioni usano Open-Meteo e il suo servizio di geocodifica; quando non è configurata una città, l'app usa ipapi per ricavare una posizione approssimativa dall'IP. Questi fornitori ricevono le richieste di posizione; ShiftHelper non integra SDK pubblicitari o analytics.</p>
+                    <p data-i18n="priv_weather_note">Il servizio meteo è facoltativo. Se imposti una città, il nome viene inviato a Open-Meteo per trovare le coordinate; senza città, la richiesta a ipapi usa l'IP pubblico per stimare la posizione. Le coordinate vengono poi inviate a Open-Meteo per ottenere le previsioni. Consulta le informative di <a href="https://open-meteo.com/en/terms" target="_blank" rel="noopener">Open-Meteo</a> e <a href="https://ipapi.co/privacy/" target="_blank" rel="noopener">ipapi</a>.</p>
                 </div>
 
                 <!-- Section 7: Changes -->
@@ -359,7 +360,7 @@
         </div>
     </footer>
 
-    <script src="i18n.js?v=6"></script>
+    <script src="i18n.js?v=7"></script>
     <script>
         document.addEventListener('DOMContentLoaded', () => {
             // Scroll reveal
